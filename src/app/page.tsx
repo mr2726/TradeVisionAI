@@ -7,7 +7,7 @@ import { TradeRecommendation } from '@/components/trade-recommendation';
 import { getTradeAnalysis, type AnalysisResult } from '@/lib/actions';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Terminal, Bot } from 'lucide-react';
-import { Card, CardContent } from '@/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import Image from 'next/image';
 
 export default function Home() {
@@ -57,8 +57,8 @@ export default function Home() {
               {isLoading && (
                 <div className="flex flex-col items-center justify-center gap-4 rounded-xl border border-dashed border-border bg-card/50 p-8 text-center animate-in fade-in-50">
                   <Bot className="h-12 w-12 animate-bounce text-primary" />
-                  <p className="font-medium text-muted-foreground">AI is analyzing and annotating your chart...</p>
-                  <p className="text-sm text-muted-foreground/80">This may take up to 45 seconds.</p>
+                  <p className="font-medium text-muted-foreground">AI is analyzing your chart...</p>
+                  <p className="text-sm text-muted-foreground/80">This may take up to 30 seconds.</p>
                 </div>
               )}
               {error && (
@@ -70,23 +70,6 @@ export default function Home() {
               )}
               {analysis && (
                 <div className="space-y-8 animate-in fade-in-50">
-                    <Card>
-                        <CardHeader>
-                            <CardTitle>Annotated Chart</CardTitle>
-                            <CardDescription>The AI has drawn the analysis directly on your chart.</CardDescription>
-                        </CardHeader>
-                        <CardContent>
-                             <div className="relative aspect-video w-full">
-                                <Image 
-                                    src={analysis.annotatedChartDataUri} 
-                                    alt="Annotated chart" 
-                                    layout="fill" 
-                                    objectFit="contain" 
-                                    className="rounded-md border"
-                                />
-                            </div>
-                        </CardContent>
-                    </Card>
                     <TradeRecommendation data={analysis} />
                 </div>
               )}
