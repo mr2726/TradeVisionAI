@@ -9,6 +9,7 @@ import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Terminal, Bot } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import Image from 'next/image';
+import { Button } from '@/components/ui/button';
 
 export default function Home() {
   const [analysis, setAnalysis] = useState<AnalysisResult | null>(null);
@@ -28,6 +29,12 @@ export default function Home() {
       setIsLoading(false);
     }
   };
+
+  const handleNewAnalysis = () => {
+    setAnalysis(null);
+    setError(null);
+    // The form component will reset itself
+  }
 
   return (
     <div className="flex min-h-dvh w-full flex-col">
@@ -51,7 +58,7 @@ export default function Home() {
               </p>
             </div>
             
-            {!analysis && <TradeAnalysisForm onSubmit={handleFormSubmit} isLoading={isLoading} />}
+            <TradeAnalysisForm onSubmit={handleFormSubmit} isLoading={isLoading} />
             
             <div className="mt-4 min-h-[300px]">
               {isLoading && (
