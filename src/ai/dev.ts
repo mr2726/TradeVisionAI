@@ -1,1 +1,6 @@
-// Flows will be imported for their side effects in this file.
+import { config } from 'dotenv';
+config();
+
+import '@/ai/flows/analyze-chart-for-key-levels.ts';
+import '@/ai/flows/predict-trade-direction.ts';
+import '@/ai/flows/suggest-trade-parameters.ts';
