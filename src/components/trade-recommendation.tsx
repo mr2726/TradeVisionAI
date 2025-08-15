@@ -31,8 +31,8 @@ export function TradeRecommendation({ data }: TradeRecommendationProps) {
       <Card className="lg:col-span-3">
         <CardHeader className="flex-row items-center justify-between">
             <div>
-                <CardTitle>Прогноз направления</CardTitle>
-                <CardDescription>Основной прогноз и уверенность ИИ.</CardDescription>
+                <CardTitle>Direction Prediction</CardTitle>
+                <CardDescription>Main forecast and AI confidence.</CardDescription>
             </div>
           <Badge variant={isLong ? 'secondary' : 'destructive'} className={`text-base px-4 py-1.5 ${isLong ? 'bg-green-500/10 text-green-400 border-green-500/20' : 'bg-red-500/10 text-red-400 border-red-500/20'}`}>
             {isLong ? <TrendingUp className="mr-2 h-5 w-5" /> : <TrendingDown className="mr-2 h-5 w-5" />}
@@ -42,26 +42,26 @@ export function TradeRecommendation({ data }: TradeRecommendationProps) {
         <CardContent className="space-y-4">
            <div className="space-y-2">
             <div className="flex justify-between text-sm font-medium text-muted-foreground">
-                <span>Уверенность</span>
+                <span>Confidence</span>
                 <span>{confidencePercent}%</span>
             </div>
             <Progress value={confidencePercent} className={isLong ? '[&>div]:bg-green-500' : '[&>div]:bg-red-500'} />
            </div>
           <p className="text-sm text-muted-foreground p-4 bg-muted/50 rounded-lg border">
-            <span className="font-semibold text-foreground">Обоснование ИИ:</span> {direction.reasoning}
+            <span className="font-semibold text-foreground">AI Rationale:</span> {direction.reasoning}
           </p>
         </CardContent>
       </Card>
       
       <Card className="lg:col-span-2">
         <CardHeader>
-          <CardTitle>Параметры сделки</CardTitle>
-          <CardDescription>Рекомендованные точки входа и выхода.</CardDescription>
+          <CardTitle>Trade Parameters</CardTitle>
+          <CardDescription>Recommended entry and exit points.</CardDescription>
         </CardHeader>
         <CardContent className="space-y-3">
             <InfoPill 
                 icon={Crosshair}
-                label="Диапазон входа"
+                label="Entry Range"
                 value={`${parameters.entryRange.lower} - ${parameters.entryRange.upper}`}
             />
             <InfoPill 
@@ -79,13 +79,13 @@ export function TradeRecommendation({ data }: TradeRecommendationProps) {
 
       <Card>
         <CardHeader>
-          <CardTitle>Ключевые уровни</CardTitle>
-          <CardDescription>Определенные ИИ уровни поддержки и сопротивления.</CardDescription>
+          <CardTitle>Key Levels</CardTitle>
+          <CardDescription>AI-identified support and resistance levels.</CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
             <div>
                 <h4 className="mb-2 flex items-center gap-2 text-sm font-medium text-green-400">
-                    <ArrowDown className="h-4 w-4"/> Поддержка
+                    <ArrowDown className="h-4 w-4"/> Support
                 </h4>
                 <div className="flex flex-wrap gap-2">
                     {keyLevels.supportLevels.map((level, i) => (
@@ -96,7 +96,7 @@ export function TradeRecommendation({ data }: TradeRecommendationProps) {
             <Separator/>
              <div>
                 <h4 className="mb-2 flex items-center gap-2 text-sm font-medium text-red-400">
-                    <ArrowUp className="h-4 w-4"/> Сопротивление
+                    <ArrowUp className="h-4 w-4"/> Resistance
                 </h4>
                 <div className="flex flex-wrap gap-2">
                     {keyLevels.resistanceLevels.map((level, i) => (

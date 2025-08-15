@@ -22,7 +22,7 @@ export default function Home() {
       const result = await getTradeAnalysis(data);
       setAnalysis(result);
     } catch (err: any) {
-      setError(err.message || 'Произошла непредвиденная ошибка.');
+      setError(err.message || 'An unexpected error occurred.');
     } finally {
       setIsLoading(false);
     }
@@ -43,10 +43,10 @@ export default function Home() {
           <div className="mx-auto grid max-w-4xl gap-8 lg:gap-12">
             <div className="space-y-4 text-center">
               <h1 className="text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl font-headline">
-                Анализ графиков фьючерсов с помощью ИИ
+                AI-Powered Futures Chart Analysis
               </h1>
               <p className="text-muted-foreground md:text-xl">
-                Загрузите скриншот графика, укажите таймфрейм и плечо, чтобы получить торговые рекомендации от нашего ИИ.
+                Upload a chart screenshot, specify the timeframe and leverage to get trading recommendations from our AI.
               </p>
             </div>
             
@@ -56,14 +56,14 @@ export default function Home() {
               {isLoading && (
                 <div className="flex flex-col items-center justify-center gap-4 rounded-xl border border-dashed border-border bg-card/50 p-8 text-center animate-in fade-in-50">
                   <Bot className="h-12 w-12 animate-bounce text-primary" />
-                  <p className="font-medium text-muted-foreground">ИИ анализирует ваш график...</p>
-                  <p className="text-sm text-muted-foreground/80">Это может занять до 30 секунд.</p>
+                  <p className="font-medium text-muted-foreground">AI is analyzing your chart...</p>
+                  <p className="text-sm text-muted-foreground/80">This may take up to 30 seconds.</p>
                 </div>
               )}
               {error && (
                 <Alert variant="destructive" className="animate-in fade-in-50">
                   <Terminal className="h-4 w-4" />
-                  <AlertTitle>Ошибка анализа</AlertTitle>
+                  <AlertTitle>Analysis Error</AlertTitle>
                   <AlertDescription>{error}</AlertDescription>
                 </Alert>
               )}
@@ -74,7 +74,7 @@ export default function Home() {
       </main>
       <footer className="border-t">
         <div className="container mx-auto px-4 py-6 text-center text-sm text-muted-foreground md:px-6">
-          © {new Date().getFullYear()} TradeVisionAI. Все права защищены.
+          © {new Date().getFullYear()} TradeVisionAI. All rights reserved.
         </div>
       </footer>
     </div>

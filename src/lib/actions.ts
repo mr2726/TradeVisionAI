@@ -13,7 +13,7 @@ export type AnalysisResult = {
 
 export async function getTradeAnalysis(input: FormData): Promise<AnalysisResult> {
   if (!input.photoDataUri) {
-    throw new Error('Изображение графика обязательно для анализа.');
+    throw new Error('Chart image is required for analysis.');
   }
 
   try {
@@ -26,6 +26,6 @@ export async function getTradeAnalysis(input: FormData): Promise<AnalysisResult>
     return { keyLevels, direction, parameters };
   } catch (error) {
     console.error("AI Analysis failed:", error);
-    throw new Error("Не удалось выполнить анализ. ИИ не смог обработать изображение. Попробуйте другой скриншот или проверьте параметры.");
+    throw new Error("Failed to perform analysis. The AI was unable to process the image. Try another screenshot or check the parameters.");
   }
 }

@@ -13,8 +13,8 @@ import Image from 'next/image';
 import { UploadCloud, Loader2 } from 'lucide-react';
 
 const formSchema = z.object({
-  timeframe: z.string({ required_error: 'Пожалуйста, выберите таймфрейм.' }),
-  leverage: z.string().min(1, 'Пожалуйста, укажите плечо.'),
+  timeframe: z.string({ required_error: 'Please select a timeframe.' }),
+  leverage: z.string().min(1, 'Please specify the leverage.'),
   photoDataUri: z.string().optional(),
 });
 
@@ -57,15 +57,15 @@ export function TradeAnalysisForm({ onSubmit, isLoading }: TradeAnalysisFormProp
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Параметры анализа</CardTitle>
-        <CardDescription>Загрузите скриншот вашего графика и заполните поля ниже.</CardDescription>
+        <CardTitle>Analysis Parameters</CardTitle>
+        <CardDescription>Upload your chart screenshot and fill in the fields below.</CardDescription>
       </CardHeader>
       <CardContent>
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
             <div className="space-y-4">
               <FormItem>
-                <FormLabel>Скриншот графика</FormLabel>
+                <FormLabel>Chart Screenshot</FormLabel>
                 <FormControl>
                   <div className="relative flex justify-center w-full h-48 px-6 pt-5 pb-6 border-2 border-dashed rounded-md border-border">
                     <div className="space-y-1 text-center">
@@ -78,9 +78,9 @@ export function TradeAnalysisForm({ onSubmit, isLoading }: TradeAnalysisFormProp
                         <>
                           <UploadCloud className="w-12 h-12 mx-auto text-muted-foreground" />
                           <p className="text-sm text-muted-foreground">
-                            <span className="font-semibold text-primary">Нажмите, чтобы загрузить</span> или перетащите файл
+                            <span className="font-semibold text-primary">Click to upload</span> or drag and drop
                           </p>
-                          <p className="text-xs text-muted-foreground">PNG, JPG, GIF до 10MB</p>
+                          <p className="text-xs text-muted-foreground">PNG, JPG, GIF up to 10MB</p>
                         </>
                       )}
                     </div>
@@ -103,20 +103,20 @@ export function TradeAnalysisForm({ onSubmit, isLoading }: TradeAnalysisFormProp
                   name="timeframe"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Таймфрейм</FormLabel>
+                      <FormLabel>Timeframe</FormLabel>
                       <Select onValueChange={field.onChange} defaultValue={field.value} disabled={isLoading}>
                         <FormControl>
                           <SelectTrigger>
-                            <SelectValue placeholder="Выберите таймфрейм" />
+                            <SelectValue placeholder="Select a timeframe" />
                           </SelectTrigger>
                         </FormControl>
                         <SelectContent>
-                          <SelectItem value="1-минутный">1-минутный</SelectItem>
-                          <SelectItem value="5-минутный">5-минутный</SelectItem>
-                          <SelectItem value="15-минутный">15-минутный</SelectItem>
-                          <SelectItem value="1-часовой">1-часовой</SelectItem>
-                          <SelectItem value="4-часовой">4-часовой</SelectItem>
-                          <SelectItem value="1-дневной">1-дневной</SelectItem>
+                          <SelectItem value="1-minute">1-minute</SelectItem>
+                          <SelectItem value="5-minute">5-minute</SelectItem>
+                          <SelectItem value="15-minute">15-minute</SelectItem>
+                          <SelectItem value="1-hour">1-hour</SelectItem>
+                          <SelectItem value="4-hour">4-hour</SelectItem>
+                          <SelectItem value="1-day">1-day</SelectItem>
                         </SelectContent>
                       </Select>
                       <FormMessage />
@@ -128,9 +128,9 @@ export function TradeAnalysisForm({ onSubmit, isLoading }: TradeAnalysisFormProp
                   name="leverage"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Кредитное плечо</FormLabel>
+                      <FormLabel>Leverage</FormLabel>
                       <FormControl>
-                        <Input placeholder="например, 10x" {...field} disabled={isLoading} />
+                        <Input placeholder="e.g., 10x" {...field} disabled={isLoading} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -142,10 +142,10 @@ export function TradeAnalysisForm({ onSubmit, isLoading }: TradeAnalysisFormProp
               {isLoading ? (
                 <>
                   <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                  Анализ...
+                  Analyzing...
                 </>
               ) : (
-                'Анализировать'
+                'Analyze'
               )}
             </Button>
           </form>
